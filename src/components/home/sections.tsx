@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Building2,
   CalendarCheck,
@@ -15,20 +16,21 @@ import {
   UserRound,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { SERVICE_CATEGORIES } from "@/lib/constants";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Reveal } from "@/components/home/reveal";
 import { featuredServices } from "@/lib/placeholder-data";
 
-const categories: { name: string; slug: string; icon: LucideIcon }[] = [
-  { name: "Photography & Videography", slug: "photography-videography", icon: Camera },
-  { name: "Wedding Venues", slug: "wedding-venues", icon: Building2 },
-  { name: "Decoration & Florist", slug: "decoration-florist", icon: Flower2 },
-  { name: "Catering Services", slug: "catering-services", icon: UtensilsCrossed },
-  { name: "Makeup & Styling", slug: "makeup-styling", icon: Sparkles },
-  { name: "Wedding Fashion", slug: "wedding-fashion", icon: Shirt },
-];
+const categoryIcons: Record<string, LucideIcon> = {
+  "photography-videography": Camera,
+  "wedding-venues": Building2,
+  "decoration-florist": Flower2,
+  "catering-services": UtensilsCrossed,
+  "makeup-styling": Sparkles,
+  "wedding-fashion": Shirt,
+};
 
 const benefits: { title: string; description: string; icon: LucideIcon }[] = [
   { title: "Verified vendors", description: "Every service is reviewed and approved by an admin before it appears.", icon: ShieldCheck },
@@ -72,7 +74,9 @@ export function CategoriesSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <Reveal><SectionHeading eyebrow="Browse by category" first="Wedding Service" italic="Categories" /></Reveal>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
-          {categories.map(({ name, slug, icon: Icon }, index) => (
+          {SERVICE_CATEGORIES.map(({ name, slug }, index) => {
+            const Icon = categoryIcons[slug];
+            return (
             <Reveal key={slug} delay={index * 0.05} hoverLift>
               <Link href={`/services?category=${slug}`} className="block h-full rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                 <Card className="h-full min-h-40 items-center justify-center gap-4 rounded-3xl border border-gold/40 px-3 py-6 text-center shadow-none transition-shadow hover:shadow-md">
@@ -81,7 +85,8 @@ export function CategoriesSection() {
                 </Card>
               </Link>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -101,8 +106,8 @@ export function FeaturedServicesSection() {
             <Reveal key={service.id} delay={index * 0.06} hoverLift>
               <Card className="h-full gap-0 rounded-2xl border border-gold/35 py-0 shadow-sm transition-shadow hover:shadow-lg">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-t-2xl bg-blush">
-                  {service.image ? (
-                    <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${service.image})` }} />
+                  {service.images[0] ? (
+                    <Image src={service.images[0]} alt={service.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
                   ) : (
                     <div className="flex h-full items-center justify-center text-gold/70"><Camera aria-hidden="true" className="size-10 stroke-[1.25]" /></div>
                   )}

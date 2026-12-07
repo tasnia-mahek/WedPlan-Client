@@ -1,12 +1,6 @@
 import Link from "next/link";
 import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
-
-const footerCategories = [
-  { name: "Photography & Videography", slug: "photography-videography" },
-  { name: "Wedding Venues", slug: "wedding-venues" },
-  { name: "Decoration & Florist", slug: "decoration-florist" },
-  { name: "Catering Services", slug: "catering-services" },
-];
+import { SERVICE_CATEGORIES } from "@/lib/constants";
 
 export function SiteFooter() {
   return (
@@ -34,7 +28,7 @@ export function SiteFooter() {
         <div>
           <h2 className="text-sm font-semibold">Categories</h2>
           <ul className="mt-4 space-y-3 text-sm text-white/65">
-            {footerCategories.map(({ name, slug }) => <li key={slug}><Link href={`/services?category=${slug}`} className="hover:text-white">{name}</Link></li>)}
+            {SERVICE_CATEGORIES.slice(0, 4).map(({ name, slug }) => <li key={slug}><Link href={`/services?category=${slug}`} className="hover:text-white">{name}</Link></li>)}
           </ul>
         </div>
         <div>
