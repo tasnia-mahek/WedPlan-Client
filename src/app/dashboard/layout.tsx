@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { Suspense } from "react";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { getApiUrl } from "@/lib/api-url";
+import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { getServerSession } from "@/lib/server-auth";
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
@@ -13,22 +13,17 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 }
 
 async function DashboardAccessGuard({ children }: { children: ReactNode }) {
-  const cookieHeader = (await cookies()).getAll().map(({ name, value }) => `${name}=${value}`).join("; ");
-  const response = await fetch(`${getApiUrl()}/api/auth/get-session`, {
-    headers: { cookie: cookieHeader },
-    cache: "no-store",
-  });
-  console.log("[dashboard] Better Auth get-session status:", response.status);
-
-  if (!response.ok) redirect("/sign-in");
-
-  const session = await response.json() as { user?: { isBlocked?: boolean } } | null;
+  const session = await getServerSession();
   if (!session?.user) redirect("/sign-in");
   if (session.user.isBlocked) {
     redirect("/blocked");
   }
 
-  return children;
+  if (session.user.role !== "admin" && session.user.role !== "vendor" && session.user.role !== "customer") {
+    redirect("/sign-in");
+  }
+
+  return <DashboardShell user={{ ...session.user, role: session.user.role }}>{children}</DashboardShell>;
 }
 
 function DashboardAccessFallback() {
