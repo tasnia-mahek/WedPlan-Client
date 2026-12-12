@@ -157,7 +157,7 @@ export default function VendorBookingRequestsPage() {
 
       {decision && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-wine/45 p-4 backdrop-blur-sm">
-          <button type="button" aria-label="Close confirmation" onClick={() => setDecision(null)} className="absolute inset-0 cursor-default" />
+          <button type="button" aria-label="Close confirmation" onClick={() => setDecision(null)} className="absolute inset-0 z-0 cursor-default" />
           <section role="alertdialog" aria-modal="true" aria-labelledby="booking-confirm-title" className="relative z-10 w-full max-w-md rounded-3xl border border-gold/30 bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <h3 id="booking-confirm-title" className="font-serif text-2xl text-wine">

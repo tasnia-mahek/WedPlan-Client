@@ -57,7 +57,7 @@ export default function VendorDashboardPage() {
           <h2 className="mt-2 font-serif text-3xl text-foreground sm:text-4xl">Your overview</h2>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">A quick view of your WedPlan services and booking activity.</p>
         </div>
-        <Button render={<Link href="/dashboard/vendor/add-service" />} className="h-10 w-fit rounded-full bg-primary px-4 text-white hover:bg-wine">
+        <Button nativeButton={false} render={<Link href="/dashboard/vendor/add-service" />} className="h-10 w-fit rounded-full bg-primary px-4 text-white hover:bg-wine">
           Add a service
         </Button>
       </header>

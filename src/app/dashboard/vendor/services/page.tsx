@@ -117,7 +117,7 @@ export default function VendorServicesPage() {
           <h2 className="mt-2 font-serif text-3xl text-foreground sm:text-4xl">My services</h2>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">Manage your listings and their availability.</p>
         </div>
-        <Button render={<Link href="/dashboard/vendor/add-service" />} className="h-10 w-fit rounded-full bg-primary px-4 text-white hover:bg-wine">
+        <Button nativeButton={false} render={<Link href="/dashboard/vendor/add-service" />} className="h-10 w-fit rounded-full bg-primary px-4 text-white hover:bg-wine">
           <Plus aria-hidden="true" /> Add service
         </Button>
       </header>
@@ -142,7 +142,7 @@ export default function VendorServicesPage() {
           <CardContent>
             <h3 className="font-serif text-2xl text-wine">No services yet</h3>
             <p className="mt-2 text-sm text-muted-foreground">Add your first listing to start sharing your work.</p>
-            <Button render={<Link href="/dashboard/vendor/add-service" />} className="mt-5 h-10 rounded-full bg-primary px-5 text-white hover:bg-wine">
+            <Button nativeButton={false} render={<Link href="/dashboard/vendor/add-service" />} className="mt-5 h-10 rounded-full bg-primary px-5 text-white hover:bg-wine">
               <Plus aria-hidden="true" /> Add your first service
             </Button>
           </CardContent>
@@ -374,7 +374,7 @@ function EditServiceDialog({
 function Dialog({ title, children, onClose }: { title: string; children: React.ReactNode; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-wine/45 p-4 backdrop-blur-sm">
-      <button type="button" aria-label="Close dialog" onClick={onClose} className="absolute inset-0 cursor-default" />
+      <button type="button" aria-label="Close dialog" onClick={onClose} className="absolute inset-0 z-0 cursor-default" />
       <section role="dialog" aria-modal="true" aria-label={title} className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-gold/30 bg-white p-5 shadow-2xl sm:p-7">
         <div className="mb-5 flex items-start justify-between gap-4">
           <h3 className="font-serif text-2xl text-wine">{title}</h3>
