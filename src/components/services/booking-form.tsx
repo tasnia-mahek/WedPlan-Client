@@ -4,11 +4,10 @@ import { useSession } from "@/lib/auth-client";
 import { BookingPanel } from "@/components/services/booking-panel";
 
 type BookingFormProps = {
-  serviceId: string;
   serviceVendorId: string;
 };
 
-export function BookingForm(props: BookingFormProps) {
+export function BookingForm({ serviceVendorId }: BookingFormProps) {
   const { data: session } = useSession();
   const userRole = session?.user.role;
   const role = userRole === "customer" || userRole === "vendor" || userRole === "admin"
@@ -17,7 +16,7 @@ export function BookingForm(props: BookingFormProps) {
 
   return (
     <BookingPanel
-      {...props}
+      serviceVendorId={serviceVendorId}
       user={{ role, vendorId: role === "vendor" ? session?.user.id ?? null : null }}
     />
   );

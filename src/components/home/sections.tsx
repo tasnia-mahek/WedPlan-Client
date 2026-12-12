@@ -1,27 +1,23 @@
 import Link from "next/link";
-import Image from "next/image";
 import {
   Building2,
   CalendarCheck,
   Camera,
   Crown,
   Flower2,
-  MapPin,
   Shirt,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Star,
   UtensilsCrossed,
-  UserRound,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SERVICE_CATEGORIES } from "@/lib/constants";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Reveal } from "@/components/home/reveal";
-import { featuredServices } from "@/lib/placeholder-data";
+import { FeaturedServicesFeed } from "@/components/home/featured-services-feed";
 
 const categoryIcons: Record<string, LucideIcon> = {
   "photography-videography": Camera,
@@ -101,34 +97,7 @@ export function FeaturedServicesSection() {
           <Reveal><SectionHeading eyebrow="Hand-picked" first="Featured" italic="Wedding Services" /></Reveal>
           <Button nativeButton={false} role="link" variant="outline" className="h-10 w-fit rounded-full border-gold/60 px-5 text-wine hover:bg-secondary" render={<Link href="/services">Browse all services</Link>} />
         </div>
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredServices.map((service, index) => (
-            <Reveal key={service.id} delay={index * 0.06} hoverLift>
-              <Card className="h-full gap-0 rounded-2xl border border-gold/35 py-0 shadow-sm transition-shadow hover:shadow-lg">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-t-2xl bg-blush">
-                  {service.images[0] ? (
-                    <Image src={service.images[0]} alt={service.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-gold/70"><Camera aria-hidden="true" className="size-10 stroke-[1.25]" /></div>
-                  )}
-                  <Badge variant="secondary" className="absolute left-4 top-4 h-auto border border-gold/70 bg-secondary px-3 py-1 text-xs text-gold-dark">Featured</Badge>
-                </div>
-                <CardContent className="flex flex-1 flex-col p-5">
-                  <p className="text-[0.68rem] font-bold uppercase text-muted-foreground">{service.category}</p>
-                  <h3 className="mt-2 font-serif text-xl leading-snug text-foreground">{service.name}</h3>
-                  <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
-                    <span className="inline-flex items-center gap-1.5"><MapPin aria-hidden="true" className="size-3.5 text-gold-dark" />{service.location}</span>
-                    <span className="inline-flex items-center gap-1.5"><UserRound aria-hidden="true" className="size-3.5 text-gold-dark" />{service.vendorName}</span>
-                  </div>
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
-                    <span className="rounded-full bg-secondary px-3 py-2 text-xs font-semibold text-wine">From ৳ {service.price.toLocaleString("en-IN")}</span>
-                    <Button nativeButton={false} role="link" size="sm" variant="outline" className="rounded-full border-gold/60 px-3 text-wine hover:bg-secondary" render={<Link href={`/services/${service.id}`}>View Details</Link>} />
-                  </div>
-                </CardContent>
-              </Card>
-            </Reveal>
-          ))}
-        </div>
+        <FeaturedServicesFeed />
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import { Camera, MapPin, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Reveal } from "@/components/home/reveal";
-import type { Service } from "@/lib/placeholder-data";
+import type { Service } from "@/lib/service-types";
 
 export function ServiceCard({ service, index }: { service: Service; index: number }) {
   return (
@@ -12,7 +12,7 @@ export function ServiceCard({ service, index }: { service: Service; index: numbe
       <Card className="h-full gap-0 rounded-3xl border border-gold/40 py-0 shadow-sm transition-shadow hover:shadow-md">
         <div className="relative aspect-[4/3] overflow-hidden rounded-t-3xl bg-blush">
           {service.images[0] ? (
-            <Image src={service.images[0]} alt={service.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
+            <Image src={service.images[0]} alt={service.name} fill unoptimized sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
           ) : (
             <div className="flex h-full items-center justify-center text-gold/70"><Camera aria-hidden="true" className="size-10 stroke-[1.25]" /></div>
           )}

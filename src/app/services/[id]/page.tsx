@@ -10,14 +10,25 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNavbar } from "@/components/layout/site-navbar";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { isPublicService, services } from "@/lib/placeholder-data";
+import { apiRequest, ApiError } from "@/lib/api-client";
+import type { Service } from "@/lib/service-types";
 
 type PageProps = { params: Promise<{ id: string }> };
 
+async function getPublicService(id: string): Promise<Service | null> {
+  try {
+    const result = await apiRequest<{ service: Service }>(`/api/services/${encodeURIComponent(id)}`);
+    return result.service;
+  } catch (error) {
+    if (error instanceof ApiError && (error.status === 400 || error.status === 404)) return null;
+    throw error;
+  }
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const service = services.find((item) => item.id === id);
-  if (!isPublicService(service)) {
+  const service = await getPublicService(id);
+  if (!service) {
     return { title: "Service not found | WedPlan", description: "This wedding service is unavailable." };
   }
 
@@ -41,8 +52,8 @@ export default function ServiceDetailsPage({ params }: PageProps) {
 
 async function ServiceDetailsContent({ params }: PageProps) {
   const { id } = await params;
-  const service = services.find((item) => item.id === id);
-  if (!isPublicService(service)) notFound();
+  const service = await getPublicService(id);
+  if (!service) notFound();
 
   return (
     <main className="min-h-screen bg-background pb-16 pt-8 sm:pb-20 sm:pt-10">
@@ -96,7 +107,7 @@ async function ServiceDetailsContent({ params }: PageProps) {
               </Card>
             </Reveal>
             <Reveal delay={0.05}>
-              <BookingForm serviceId={service.id} serviceVendorId={service.vendorId} />
+              <BookingForm serviceVendorId={service.vendorId} />
             </Reveal>
           </div>
         </div>

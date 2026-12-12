@@ -6,7 +6,8 @@ import { ServicesFilterBar } from "@/components/services/services-filter-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNavbar } from "@/components/layout/site-navbar";
 import { SERVICE_CATEGORIES } from "@/lib/constants";
-import { isPublicService, services } from "@/lib/placeholder-data";
+import { apiRequest } from "@/lib/api-client";
+import type { Service } from "@/lib/service-types";
 
 export const metadata: Metadata = {
   title: "Browse Wedding Services | WedPlan",
@@ -21,22 +22,21 @@ function firstParam(value: string | string[] | undefined) {
 
 export default async function ServicesPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
-  const search = firstParam(params.search)?.trim().toLowerCase() ?? "";
-  const category = firstParam(params.category) ?? "";
+  const search = firstParam(params.search)?.trim() ?? "";
+  const categorySlug = firstParam(params.category) ?? "";
   const location = firstParam(params.location) ?? "";
   const sort = firstParam(params.sort) ?? "newest";
-  const categoryName = SERVICE_CATEGORIES.find((item) => item.slug === category)?.name;
-
-  const visibleServices = services.filter((service) => {
-    if (!isPublicService(service)) return false;
-    if (search && !service.name.toLowerCase().includes(search)) return false;
-    if (category && service.category !== categoryName) return false;
-    if (location && service.location !== location) return false;
-    return true;
-  });
-
-  if (sort === "price-asc") visibleServices.sort((a, b) => a.price - b.price);
-  else if (sort === "price-desc") visibleServices.sort((a, b) => b.price - a.price);
+  const categoryName = SERVICE_CATEGORIES.find((item) => item.slug === categorySlug)?.name;
+  const query = new URLSearchParams();
+  if (search) query.set("search", search);
+  if (categoryName) query.set("category", categoryName);
+  if (location) query.set("location", location);
+  if (sort === "price-asc") query.set("sort", "asc");
+  if (sort === "price-desc") query.set("sort", "desc");
+  const result = categorySlug && !categoryName
+    ? { services: [] as Service[] }
+    : await apiRequest<{ services: Service[] }>(`/api/services${query.size ? `?${query}` : ""}`);
+  const visibleServices = result.services;
 
   return (
     <>
