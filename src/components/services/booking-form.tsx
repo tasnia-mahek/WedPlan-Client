@@ -1,14 +1,24 @@
 "use client";
 
-import type { MockUser } from "@/lib/mock-session";
+import { useSession } from "@/lib/auth-client";
 import { BookingPanel } from "@/components/services/booking-panel";
 
 type BookingFormProps = {
   serviceId: string;
   serviceVendorId: string;
-  user: MockUser;
 };
 
 export function BookingForm(props: BookingFormProps) {
-  return <BookingPanel {...props} />;
+  const { data: session } = useSession();
+  const userRole = session?.user.role;
+  const role = userRole === "customer" || userRole === "vendor" || userRole === "admin"
+    ? userRole
+    : "guest";
+
+  return (
+    <BookingPanel
+      {...props}
+      user={{ role, vendorId: role === "vendor" ? session?.user.id ?? null : null }}
+    />
+  );
 }

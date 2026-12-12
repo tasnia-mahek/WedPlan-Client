@@ -11,7 +11,6 @@ import { SiteNavbar } from "@/components/layout/site-navbar";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { isPublicService, services } from "@/lib/placeholder-data";
-import { mockUser } from "@/lib/mock-session";
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -97,7 +96,7 @@ async function ServiceDetailsContent({ params }: PageProps) {
               </Card>
             </Reveal>
             <Reveal delay={0.05}>
-              <BookingForm serviceId={service.id} serviceVendorId={service.vendorId} user={mockUser} />
+              <BookingForm serviceId={service.id} serviceVendorId={service.vendorId} />
             </Reveal>
           </div>
         </div>

@@ -6,7 +6,7 @@ import { CalendarDays, CheckCircle2, MapPin, MessageSquareText } from "lucide-re
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
-export type MockUser = {
+type BookingUser = {
   role: "guest" | "customer" | "vendor" | "admin";
   vendorId: string | null;
 };
@@ -14,7 +14,7 @@ export type MockUser = {
 type BookingPanelProps = {
   serviceId: string;
   serviceVendorId: string;
-  user: MockUser;
+  user: BookingUser;
 };
 
 const fieldClass = "mt-1.5 w-full rounded-xl border border-gold/45 bg-white px-3.5 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:bg-muted/50";

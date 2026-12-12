@@ -1,11 +1,9 @@
 import { Clock3, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { redirect } from "next/navigation";
-import { dashboardForRole, type DashboardRole } from "@/lib/dashboard-navigation";
-import { getServerSession } from "@/lib/server-auth";
+import { dashboardRoleLabels, type DashboardRole } from "@/lib/dashboard-navigation";
 
-export async function DashboardSection({
+export function DashboardSection({
   role,
   title,
   description,
@@ -14,20 +12,12 @@ export async function DashboardSection({
   title: string;
   description: string;
 }) {
-  const session = await getServerSession();
-  if (!session?.user) redirect("/sign-in");
-  if (session.user.isBlocked) redirect("/blocked");
-  if (session.user.role !== role) {
-    const destination = session.user.role ? dashboardForRole(session.user.role) : "/sign-in";
-    redirect(destination);
-  }
-
   return (
     <section className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-dark">
-            {role} dashboard
+            {dashboardRoleLabels[role]} dashboard
           </p>
           <h2 className="mt-2 font-serif text-3xl leading-tight text-foreground sm:text-4xl">
             {title}
