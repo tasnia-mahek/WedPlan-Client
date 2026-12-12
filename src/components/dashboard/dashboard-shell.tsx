@@ -9,6 +9,11 @@ import { CircleDot, LogOut, Menu, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/lib/auth-client";
+import {
+  dashboardForRole,
+  dashboardNavigation,
+  dashboardRoleLabels,
+} from "@/lib/dashboard-navigation";
 
 type DashboardUser = {
   name: string;
@@ -16,14 +21,9 @@ type DashboardUser = {
   role: "admin" | "vendor" | "customer";
 };
 
-const roleLabels = {
-  admin: "Admin",
-  vendor: "Vendor",
-  customer: "Customer",
-} as const;
-
 function SidebarContent({
   user,
+  pathname,
   overviewPath,
   overviewActive,
   closeSidebar,
@@ -31,12 +31,15 @@ function SidebarContent({
   mobile = false,
 }: {
   user: DashboardUser;
+  pathname: string;
   overviewPath: string;
   overviewActive: boolean;
   closeSidebar: () => void;
   onLogout: () => void;
   mobile?: boolean;
 }) {
+  const navItems = dashboardNavigation(user.role);
+
   return (
     <>
       <div className="flex items-center justify-between border-b border-gold/20 px-5 py-5">
@@ -61,19 +64,29 @@ function SidebarContent({
         )}
       </div>
 
-      <nav aria-label="Dashboard navigation" className="flex-1 px-3 py-5">
-        <Link
-          href={overviewPath}
-          aria-current={overviewActive ? "page" : undefined}
-          onClick={closeSidebar}
-          className={`flex min-h-11 items-center rounded-xl px-4 text-sm font-semibold transition-colors ${
-            overviewActive
-              ? "bg-primary text-white shadow-sm"
-              : "text-muted-foreground hover:bg-secondary hover:text-wine"
-          }`}
-        >
-          Overview
-        </Link>
+      <nav aria-label="Dashboard navigation" className="flex-1 space-y-1 px-3 py-5">
+        {navItems.map(({ href, label, icon: Icon }) => {
+          const isActive = href === overviewPath
+            ? overviewActive
+            : pathname === href;
+
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isActive ? "page" : undefined}
+              onClick={closeSidebar}
+              className={`flex min-h-11 items-center gap-3 rounded-xl px-4 text-sm font-semibold transition-colors ${
+                isActive
+                  ? "bg-primary text-white shadow-sm"
+                  : "text-muted-foreground hover:bg-secondary hover:text-wine"
+              }`}
+            >
+              <Icon aria-hidden="true" className="size-4" />
+              {label}
+            </Link>
+          );
+        })}
       </nav>
 
       <div className="border-t border-gold/20 p-4">
@@ -86,7 +99,7 @@ function SidebarContent({
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-foreground">{user.name}</p>
               <Badge variant="outline" className="mt-1 border-gold/50 bg-white text-[0.65rem] text-gold-dark">
-                {roleLabels[user.role]}
+                {dashboardRoleLabels[user.role]}
               </Badge>
             </div>
           </div>
@@ -115,7 +128,7 @@ export function DashboardShell({
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
-  const overviewPath = `/dashboard/${user.role}`;
+  const overviewPath = dashboardForRole(user.role);
   const overviewActive = pathname === overviewPath || pathname === "/dashboard";
 
   async function handleLogout() {
@@ -135,6 +148,7 @@ export function DashboardShell({
       <aside className="hidden w-64 shrink-0 flex-col border-r border-gold/20 bg-white lg:fixed lg:inset-y-0 lg:flex">
         <SidebarContent
           user={user}
+          pathname={pathname}
           overviewPath={overviewPath}
           overviewActive={overviewActive}
           closeSidebar={() => setIsMobileSidebarOpen(false)}
@@ -158,6 +172,7 @@ export function DashboardShell({
           >
             <SidebarContent
               user={user}
+              pathname={pathname}
               overviewPath={overviewPath}
               overviewActive={overviewActive}
               closeSidebar={() => setIsMobileSidebarOpen(false)}
@@ -184,14 +199,14 @@ export function DashboardShell({
             </Button>
             <div className="min-w-0 flex-1">
               <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-gold-dark">
-                {roleLabels[user.role]} dashboard
+                {dashboardRoleLabels[user.role]} dashboard
               </p>
               <h1 className="truncate font-serif text-xl text-foreground sm:text-2xl">
                 Welcome back, {user.name}
               </h1>
             </div>
             <Badge variant="outline" className="hidden border-gold/50 bg-white px-3 py-1 text-xs text-wine sm:inline-flex">
-              {roleLabels[user.role]} account
+              {dashboardRoleLabels[user.role]} account
             </Badge>
             <div className="sm:hidden">
               <UserAvatar name={user.name} image={user.image} />
