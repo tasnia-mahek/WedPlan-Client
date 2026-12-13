@@ -107,7 +107,7 @@ async function ServiceDetailsContent({ params }: PageProps) {
               </Card>
             </Reveal>
             <Reveal delay={0.05}>
-              <BookingForm serviceVendorId={service.vendorId} />
+              <BookingForm serviceId={service.id} serviceVendorId={service.vendorId} />
             </Reveal>
           </div>
         </div>
