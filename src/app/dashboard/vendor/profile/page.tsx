@@ -1,11 +1,5 @@
-import { DashboardSection } from "@/components/dashboard/dashboard-section";
+import { ProfileSettingsForm } from "@/components/profile/profile-settings-form";
 
 export default function VendorProfilePage() {
-  return (
-    <DashboardSection
-      role="vendor"
-      title="Profile settings"
-      description="Review the account details connected to your WedPlan profile."
-    />
-  );
+  return <ProfileSettingsForm role="vendor" />;
 }
