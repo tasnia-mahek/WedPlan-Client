@@ -1,5 +1,3 @@
-import { getApiUrl } from "@/lib/api-url";
-
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -12,7 +10,7 @@ export class ApiError extends Error {
 }
 
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const response = await fetch(`${getApiUrl()}${path}`, {
+  const response = await fetch(path, {
     ...init,
     credentials: "include",
   });

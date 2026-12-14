@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { getApiUrl } from "@/lib/api-url";
+import { getServerApiUrl } from "@/lib/server-api-url";
 
 export type ServerAuthUser = {
   id: string;
@@ -19,16 +19,15 @@ export async function getServerSession(): Promise<ServerSession | null> {
   const cookieHeader = (await cookies()).getAll().map(({ name, value }) => `${name}=${value}`).join("; ");
   if (!cookieHeader) return null;
 
-  try {
-    const response = await fetch(`${getApiUrl()}/api/auth/get-session`, {
-      headers: { cookie: cookieHeader },
-      cache: "no-store",
-    });
-    if (!response.ok) return null;
-    return await response.json() as ServerSession | null;
-  } catch {
-    return null;
+  const response = await fetch(`${getServerApiUrl()}/api/auth/get-session`, {
+    headers: { cookie: cookieHeader },
+    cache: "no-store",
+  });
+  if (response.status === 401) return null;
+  if (!response.ok) {
+    throw new Error(`Session verification failed with status ${response.status}.`);
   }
+  return await response.json() as ServerSession | null;
 }
 
 export function dashboardForRole(role: ServerAuthUser["role"]) {

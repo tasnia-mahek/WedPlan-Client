@@ -2,10 +2,12 @@
 
 import { createAuthClient } from "better-auth/react";
 import { inferAdditionalFields, jwtClient } from "better-auth/client/plugins";
-import { getApiUrl } from "./api-url";
 
 export const authClient = createAuthClient({
-  baseURL: getApiUrl(),
+  baseURL: typeof window === "undefined"
+    ? process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+    : window.location.origin,
+  basePath: "/api/auth",
   fetchOptions: { credentials: "include" },
   plugins: [
     jwtClient(),
