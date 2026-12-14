@@ -182,17 +182,26 @@ export default function AdminServicesPage() {
           </CardContent>
         </Card>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-gold/25 bg-white shadow-sm">
-          <table className="w-full min-w-[980px] text-left text-sm">
+        <div className="overflow-x-auto rounded-2xl border border-gold/25 bg-white shadow-sm lg:overflow-visible">
+          <table className="w-full min-w-[980px] table-fixed text-left text-sm lg:min-w-0">
+            <colgroup>
+              <col className="lg:w-[20%]" />
+              <col className="lg:w-[12%]" />
+              <col className="lg:w-[14%]" />
+              <col className="lg:w-[11%]" />
+              <col className="lg:w-[9%]" />
+              <col className="lg:w-[18%]" />
+              <col className="lg:w-[16%]" />
+            </colgroup>
             <thead className="bg-blush/70 text-xs uppercase tracking-wide text-muted-foreground">
               <tr>
-                <th scope="col" className="px-4 py-3">Service</th>
-                <th scope="col" className="px-4 py-3">Vendor ID</th>
-                <th scope="col" className="px-4 py-3">Category</th>
-                <th scope="col" className="px-4 py-3">Status</th>
-                <th scope="col" className="px-4 py-3">Public visibility</th>
-                <th scope="col" className="px-4 py-3">Change status</th>
-                <th scope="col" className="px-4 py-3">Actions</th>
+                <th scope="col" className="break-words px-2 py-3">Service</th>
+                <th scope="col" className="break-words px-2 py-3">Vendor ID</th>
+                <th scope="col" className="break-words px-2 py-3">Category</th>
+                <th scope="col" className="break-words px-2 py-3">Status</th>
+                <th scope="col" className="break-words px-2 py-3">Public visibility</th>
+                <th scope="col" className="break-words px-2 py-3">Change status</th>
+                <th scope="col" className="break-words px-2 py-3">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gold/15">
@@ -200,25 +209,25 @@ export default function AdminServicesPage() {
                 const draft = statusDrafts[service.id] ?? service.status;
                 return (
                   <tr key={service.id}>
-                    <td className="px-4 py-4">
+                    <td className="min-w-0 px-3 py-4">
                       <div className="flex items-center gap-3">
                         {service.images[0] ? (
-                          <Image src={service.images[0]} alt="" width={56} height={56} unoptimized className="size-14 rounded-lg object-cover" />
-                        ) : <span aria-hidden="true" className="size-14 rounded-lg bg-blush" />}
-                        <div>
-                          <p className="font-semibold text-foreground">{service.serviceName}</p>
-                          <p className="mt-0.5 text-xs text-muted-foreground">{service.location} · ৳ {new Intl.NumberFormat("en-BD").format(service.price)}</p>
+                          <Image src={service.images[0]} alt="" width={56} height={56} unoptimized className="size-14 shrink-0 rounded-lg object-cover" />
+                        ) : <span aria-hidden="true" className="size-14 shrink-0 rounded-lg bg-blush" />}
+                        <div className="min-w-0">
+                          <p className="truncate font-semibold text-foreground" title={service.serviceName}>{service.serviceName}</p>
+                          <p className="mt-0.5 truncate text-xs text-muted-foreground" title={`${service.location} · ৳ ${new Intl.NumberFormat("en-BD").format(service.price)}`}>{service.location} · ৳ {new Intl.NumberFormat("en-BD").format(service.price)}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-4 font-mono text-xs text-muted-foreground">{service.vendorId}</td>
-                    <td className="px-4 py-4">{service.category}</td>
-                    <td className="px-4 py-4">
+                    <td className="px-3 py-4 font-mono text-xs text-muted-foreground"><span className="block truncate" title={service.vendorId}>{service.vendorId}</span></td>
+                    <td className="break-words px-3 py-4">{service.category}</td>
+                    <td className="px-3 py-4">
                       <Badge variant="outline" className={`capitalize ${statusClass[service.status]}`}>{service.status}</Badge>
                     </td>
-                    <td className="px-4 py-4">{service.status === "approved" && service.isActive ? "Visible" : "Hidden"}</td>
-                    <td className="px-4 py-4">
-                      <div className="flex items-center gap-2">
+                    <td className="break-words px-3 py-4">{service.status === "approved" && service.isActive ? "Visible" : "Hidden"}</td>
+                    <td className="px-3 py-4">
+                      <div className="flex flex-wrap items-center gap-2">
                         <select
                           aria-label={`New status for ${service.serviceName}`}
                           value={draft}
@@ -241,19 +250,19 @@ export default function AdminServicesPage() {
                         </Button>
                       </div>
                     </td>
-                    <td className="px-4 py-4">
-                      <div className="flex gap-2">
+                    <td className="px-3 py-4">
+                      <div className="flex flex-wrap gap-2">
                         {service.status === "pending" && (
                           <>
-                            <Button type="button" size="sm" disabled={busyId === service.id} onClick={() => void updateStatus(service, "approved")} className="rounded-full bg-olive text-white hover:bg-olive/90">
+                            <Button type="button" size="sm" disabled={busyId === service.id} onClick={() => void updateStatus(service, "approved")} className="whitespace-nowrap rounded-full bg-olive text-white hover:bg-olive/90">
                               {busyId === service.id ? <LoaderCircle aria-hidden="true" className="animate-spin" /> : <Check aria-hidden="true" />} Approve
                             </Button>
-                            <Button type="button" size="sm" variant="outline" disabled={busyId === service.id} onClick={() => void updateStatus(service, "rejected")} className="rounded-full border-red-200 text-destructive hover:bg-red-50">
+                            <Button type="button" size="sm" variant="outline" disabled={busyId === service.id} onClick={() => void updateStatus(service, "rejected")} className="whitespace-nowrap rounded-full border-red-200 text-destructive hover:bg-red-50">
                               <X aria-hidden="true" /> Reject
                             </Button>
                           </>
                         )}
-                        <Button type="button" size="sm" variant="destructive" disabled={busyId === service.id} onClick={() => setDeleting(service)} className="rounded-full">
+                        <Button type="button" size="sm" variant="destructive" disabled={busyId === service.id} onClick={() => setDeleting(service)} className="whitespace-nowrap rounded-full">
                           <Trash2 aria-hidden="true" /> Delete
                         </Button>
                       </div>

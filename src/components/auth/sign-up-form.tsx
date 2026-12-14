@@ -10,7 +10,7 @@ import { Check, Circle, Heart, Store, Upload, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { getApiUrl } from "@/lib/api-url";
+import { apiRequest } from "@/lib/api-client";
 import { signIn, signUp } from "@/lib/auth-client";
 
 const signUpSchema = z.object({
@@ -70,33 +70,35 @@ export function SignUpForm() {
     if (fileError) return;
 
     try {
-      let image: string | undefined;
-      if (imageFile) {
-        const formData = new FormData();
-        formData.append("image", imageFile);
-        const uploadResponse = await fetch(`${getApiUrl()}/api/uploads/image`, {
-          method: "POST",
-          body: formData,
-          credentials: "include",
-        });
-        const uploadResult = await uploadResponse.json() as { url?: string; message?: string };
-        if (!uploadResponse.ok || !uploadResult.url) {
-          throw new Error(uploadResult.message || "Profile image upload failed.");
-        }
-        image = uploadResult.url;
-      }
-
       const input = {
         name: values.name.trim(),
         email: values.email.trim(),
         password: values.password,
         role: values.role,
-        ...(image ? { image } : {}),
       } as Parameters<typeof signUp.email>[0];
       const result = await signUp.email(input);
       if (result.error) throw new Error(result.error.message || "Could not create your account.");
 
       toast.success("Account created");
+      if (imageFile) {
+        try {
+          const formData = new FormData();
+          formData.append("image", imageFile);
+          const uploaded = await apiRequest<{ url: string }>("/api/uploads/image", {
+            method: "POST",
+            body: formData,
+          });
+          await apiRequest("/api/profile", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ image: uploaded.url }),
+          });
+        } catch (photoError) {
+          const detail = photoError instanceof Error ? ` ${photoError.message}` : "";
+          toast.error(`Your account was created, but the profile photo could not be saved.${detail}`);
+        }
+      }
+
       router.replace(values.role === "vendor" ? "/dashboard/vendor" : "/dashboard/customer");
     } catch (error) {
       const message = error instanceof Error ? error.message : "Could not create your account.";

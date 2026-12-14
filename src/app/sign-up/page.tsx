@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Check, CircleDot, Heart, Store, Upload, UserRound, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { getApiUrl } from "@/lib/api-url";
+import { apiRequest } from "@/lib/api-client";
 import { signIn, signUp } from "@/lib/auth-client";
 
 type AccountRole = "customer" | "vendor";
@@ -72,33 +72,35 @@ export default function SignUpPage() {
 
     setIsSubmitting(true);
     try {
-      let imageUrl: string | undefined;
-      if (profileImage) {
-        const uploadForm = new FormData();
-        uploadForm.append("image", profileImage);
-        const uploadResponse = await fetch(`${getApiUrl()}/api/uploads/image`, {
-          method: "POST",
-          body: uploadForm,
-          credentials: "include",
-        });
-        const uploadResult = await uploadResponse.json() as { url?: string; message?: string };
-        if (!uploadResponse.ok || !uploadResult.url) {
-          throw new Error(uploadResult.message || "Profile image upload failed.");
-        }
-        imageUrl = uploadResult.url;
-      }
-
       const result = await signUp.email({
         name: fullName.trim(),
         email: email.trim(),
         password,
-        image: imageUrl,
         role,
       });
       if (result.error) throw new Error(result.error.message);
 
-      toast.success("Account created");
       setSuccess(true);
+      toast.success("Account created");
+      if (profileImage) {
+        try {
+          const uploadForm = new FormData();
+          uploadForm.append("image", profileImage);
+          const uploaded = await apiRequest<{ url: string }>("/api/uploads/image", {
+            method: "POST",
+            body: uploadForm,
+          });
+          await apiRequest("/api/profile", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ image: uploaded.url }),
+          });
+        } catch (photoError) {
+          const detail = photoError instanceof Error ? ` ${photoError.message}` : "";
+          toast.error(`Your account was created, but the profile photo could not be saved.${detail}`);
+        }
+      }
+
       router.replace(role === "vendor" ? "/dashboard/vendor" : "/dashboard/customer");
     } catch (submitError) {
       const message = submitError instanceof Error ? submitError.message : "Unable to create your account.";
