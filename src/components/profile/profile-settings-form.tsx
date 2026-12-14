@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { apiRequest } from "@/lib/api-client";
 import { useSession } from "@/lib/auth-client";
 
-type ProfileRole = "customer" | "vendor";
+type ProfileRole = "admin" | "customer" | "vendor";
 type ProfileSessionUser = {
   id: string;
   name: string;

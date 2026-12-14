@@ -168,7 +168,7 @@ export default function VendorServicesPage() {
       {deleting && (
         <Dialog title="Delete service?" onClose={() => setDeleting(null)}>
           <p className="text-sm leading-6 text-muted-foreground">
-            Delete <span className="font-semibold text-foreground">{deleting.serviceName}</span>? This cannot be undone. Services with pending or accepted bookings cannot be deleted.
+            Delete <span className="font-semibold text-foreground">{deleting.serviceName}</span>? This cannot be undone.
           </p>
           <div className="mt-6 flex justify-end gap-3">
             <Button type="button" variant="outline" disabled={busyId === deleting.id} onClick={() => setDeleting(null)} className="rounded-full">Cancel</Button>

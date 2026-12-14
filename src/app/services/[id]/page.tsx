@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, Crown, MapPin, ShieldCheck, UserRound } from "lucide-react";
+import { ChevronRight, Crown, MapPin, UserRound } from "lucide-react";
 import { Reveal } from "@/components/home/reveal";
 import { BookingForm } from "@/components/services/booking-form";
 import { ServiceGallery } from "@/components/services/service-gallery";
@@ -86,8 +86,7 @@ async function ServiceDetailsContent({ params }: PageProps) {
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <Badge variant="outline" className="h-auto gap-1.5 border-gold/70 bg-secondary px-3 py-1.5 text-gold-dark"><ShieldCheck aria-hidden="true" className="size-3.5" />Verified vendor</Badge>
-                    {service.isPremium && <Badge className="h-auto gap-1.5 bg-wine px-3 py-1.5 text-white"><Crown aria-hidden="true" className="size-3.5" />Premium</Badge>}
+                    {service.isPremium && <Badge className="h-auto gap-1.5 bg-wine px-3 py-1.5 text-white"><Crown aria-hidden="true" className="size-3.5" />Premium Vendor</Badge>}
                   </div>
                 </div>
               </Card>

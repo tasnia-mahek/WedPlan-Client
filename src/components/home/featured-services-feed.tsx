@@ -60,8 +60,8 @@ export function FeaturedServicesFeed() {
   if (services.length === 0) {
     return (
       <div className="mt-8 rounded-2xl border border-dashed border-gold/40 bg-background px-6 py-10 text-center">
-        <h3 className="font-serif text-xl text-wine">Featured services are coming soon</h3>
-        <p className="mt-2 text-sm text-muted-foreground">Approved and available vendor services will appear here.</p>
+        <h3 className="font-serif text-xl text-wine">No featured services are available</h3>
+        <p className="mt-2 text-sm text-muted-foreground">Approved and available vendor services will appear here when they are listed.</p>
       </div>
     );
   }
