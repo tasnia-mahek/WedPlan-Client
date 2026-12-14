@@ -16,6 +16,7 @@ type AdminTransaction = {
   } | null;
   subscriptionPlan: string | null;
   amount: number | null;
+  currency: string | null;
   paymentStatus: string | null;
   transactionDate: string | null;
 };
@@ -100,7 +101,7 @@ export default function AdminTransactionsPage() {
                     <p className="mt-0.5 text-xs text-muted-foreground">{transaction.vendor?.email || "—"}</p>
                   </td>
                   <td className="px-4 py-4 capitalize">{transaction.subscriptionPlan || "—"}</td>
-                  <td className="px-4 py-4">{formatAmount(transaction.amount)}</td>
+                  <td className="px-4 py-4">{formatAmount(transaction.amount, transaction.currency)}</td>
                   <td className="px-4 py-4">
                     {transaction.paymentStatus
                       ? <span className="inline-flex rounded-full border border-gold/35 bg-blush/40 px-2.5 py-1 text-xs capitalize text-wine">{transaction.paymentStatus}</span>
@@ -117,8 +118,15 @@ export default function AdminTransactionsPage() {
   );
 }
 
-function formatAmount(amount: number | null) {
-  return amount === null ? "—" : new Intl.NumberFormat("en-BD", { maximumFractionDigits: 2 }).format(amount);
+function formatAmount(amount: number | null, currency: string | null) {
+  if (amount === null) return "—";
+  if (currency && /^[A-Z]{3}$/i.test(currency)) {
+    return new Intl.NumberFormat("en-BD", {
+      style: "currency",
+      currency: currency.toUpperCase(),
+    }).format(amount);
+  }
+  return new Intl.NumberFormat("en-BD", { maximumFractionDigits: 2 }).format(amount);
 }
 
 function formatDate(value: string | null) {
