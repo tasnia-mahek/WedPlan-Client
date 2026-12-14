@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Check, Crown, RefreshCw, Sparkles } from "lucide-react";
+import { Check, Crown, LoaderCircle, RefreshCw, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,7 @@ const premiumFeatures = ["Unlimited Active Services", "Premium Vendor Badge", "A
 export default function VendorSubscriptionPage() {
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
   const [error, setError] = useState("");
 
   const loadSubscription = useCallback(async () => {
@@ -44,8 +45,19 @@ export default function VendorSubscriptionPage() {
     return () => { active = false; };
   }, []);
 
-  function startUpgrade() {
-    toast.info("Payments coming soon");
+  async function startUpgrade() {
+    setIsCheckoutLoading(true);
+    try {
+      const { url } = await apiRequest<{ url: string }>("/api/vendor/subscription/checkout", { method: "POST" });
+      const checkoutUrl = new URL(url);
+      if (checkoutUrl.protocol !== "https:" || checkoutUrl.hostname !== "checkout.stripe.com") {
+        throw new Error("Stripe returned an invalid Checkout URL.");
+      }
+      window.location.assign(checkoutUrl.toString());
+    } catch (cause) {
+      toast.error(cause instanceof Error ? cause.message : "Could not start Stripe Checkout.");
+      setIsCheckoutLoading(false);
+    }
   }
 
   return (
@@ -96,7 +108,8 @@ export default function VendorSubscriptionPage() {
               features={premiumFeatures}
               isCurrent={subscription.currentPlan === "premium"}
               price="Premium"
-              onUpgrade={startUpgrade}
+              onUpgrade={() => void startUpgrade()}
+              isCheckoutLoading={isCheckoutLoading}
             />
           </div>
         </>
@@ -112,6 +125,7 @@ function PlanCard({
   isCurrent,
   price,
   onUpgrade,
+  isCheckoutLoading = false,
 }: {
   title: "Free" | "Premium";
   description: string;
@@ -119,6 +133,7 @@ function PlanCard({
   isCurrent: boolean;
   price: string;
   onUpgrade?: () => void;
+  isCheckoutLoading?: boolean;
 }) {
   const isPremium = title === "Premium";
   return (
@@ -145,8 +160,8 @@ function PlanCard({
           ))}
         </ul>
         {isPremium && (
-          <Button type="button" disabled={isCurrent} onClick={onUpgrade} className="mt-7 h-11 w-full rounded-full bg-primary text-white hover:bg-wine">
-            {isCurrent ? "Current plan" : "Upgrade to Premium"}
+          <Button type="button" disabled={isCurrent || isCheckoutLoading} onClick={onUpgrade} className="mt-7 h-11 w-full rounded-full bg-primary text-white hover:bg-wine">
+            {isCheckoutLoading ? <><LoaderCircle aria-hidden="true" className="animate-spin" /> Redirecting to Stripe...</> : isCurrent ? "Current plan" : "Upgrade to Premium"}
           </Button>
         )}
         {!isPremium && isCurrent && <p className="mt-7 rounded-full bg-blush px-4 py-2.5 text-center text-sm font-semibold text-wine">Current plan</p>}
