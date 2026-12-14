@@ -38,7 +38,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-4 text-sm text-white/65">
             <li className="flex items-center gap-3"><Mail aria-hidden="true" className="size-4 shrink-0 text-champagne" /><a href={`mailto:${footerConfig.contact.email}`} className="break-all hover:text-white">{footerConfig.contact.email}</a></li>
             <li className="flex items-center gap-3"><Phone aria-hidden="true" className="size-4 shrink-0 text-champagne" /><a href={`tel:${footerConfig.contact.phone}`} className="hover:text-white">{footerConfig.contact.phone}</a></li>
-            <li className="flex items-center gap-3"><MapPin aria-hidden="true" className="size-4 shrink-0 text-champagne" /><span>{footerConfig.contact.location}</span></li>
+            <li className="flex items-center gap-3"><MapPin aria-hidden="true" className="size-4 shrink-0 text-champagne" /><span>{footerConfig.contact.address}</span></li>
           </ul>
         </div>
       </div>
