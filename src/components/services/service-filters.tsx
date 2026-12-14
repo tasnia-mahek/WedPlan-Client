@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { SERVICE_CATEGORIES, SERVICE_LOCATIONS } from "@/lib/constants";
+import { SERVICE_CATEGORIES } from "@/lib/constants";
 
 const inputClass = "h-11 min-w-0 rounded-full border border-gold/45 bg-white px-4 text-sm text-foreground outline-none transition focus-visible:ring-2 focus-visible:ring-primary/30";
 
@@ -56,10 +56,7 @@ export function ServiceFilters() {
         </div>
         <div>
           <label htmlFor="service-location" className="sr-only">Location</label>
-          <select id="service-location" value={searchParams.get("location") ?? ""} onChange={(event) => updateParam("location", event.target.value)} className={`${inputClass} w-full`}>
-            <option value="">All locations</option>
-            {SERVICE_LOCATIONS.map((location) => <option key={location} value={location}>{location}</option>)}
-          </select>
+          <input id="service-location" type="search" value={searchParams.get("location") ?? ""} onChange={(event) => updateParam("location", event.target.value)} placeholder="Filter by location" className={`${inputClass} w-full`} />
         </div>
         <div>
           <label htmlFor="service-sort" className="sr-only">Sort services</label>

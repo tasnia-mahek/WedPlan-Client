@@ -30,7 +30,7 @@ export function SiteFooter() {
         <div>
           <h2 className="text-sm font-semibold">Categories</h2>
           <ul className="mt-4 space-y-3 text-sm text-white/65">
-            {SERVICE_CATEGORIES.map(({ name, slug }) => <li key={slug}><Link href={`/services?category=${encodeURIComponent(name)}`} className="hover:text-white">{name}</Link></li>)}
+            {SERVICE_CATEGORIES.map(({ name, slug }) => <li key={slug}><Link href={`/services?category=${slug}`} className="hover:text-white">{name}</Link></li>)}
           </ul>
         </div>
         <div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ChevronRight, Crown, MapPin, UserRound } from "lucide-react";
 import { Reveal } from "@/components/home/reveal";
 import { BookingForm } from "@/components/services/booking-form";
@@ -11,6 +11,7 @@ import { SiteNavbar } from "@/components/layout/site-navbar";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { apiRequest, ApiError } from "@/lib/api-client";
+import { getServerSession } from "@/lib/server-auth";
 import type { Service } from "@/lib/service-types";
 
 type PageProps = { params: Promise<{ id: string }> };
@@ -52,6 +53,12 @@ export default function ServiceDetailsPage({ params }: PageProps) {
 
 async function ServiceDetailsContent({ params }: PageProps) {
   const { id } = await params;
+  const session = await getServerSession();
+  if (!session?.user) {
+    redirect(`/sign-in?callbackUrl=${encodeURIComponent(`/services/${id}`)}`);
+  }
+  if (session.user.isBlocked) redirect("/blocked");
+
   const service = await getPublicService(id);
   if (!service) notFound();
 

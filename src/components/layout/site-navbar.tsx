@@ -118,6 +118,10 @@ export function SiteNavbar({ variant = "hero" }: { variant?: "hero" | "light" })
           )}
         </div>
       </nav>
+      <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 pb-3 md:hidden">
+        <Link href="/" className={`rounded-full px-4 py-2 text-sm font-medium ${isLight ? "text-wine hover:bg-secondary" : "text-white hover:bg-white/10"}`}>Home</Link>
+        <Link href="/services" className={`rounded-full px-4 py-2 text-sm font-medium ${isLight ? "text-wine hover:bg-secondary" : "text-white hover:bg-white/10"}`}>Browse Services</Link>
+      </div>
     </header>
   );
 }

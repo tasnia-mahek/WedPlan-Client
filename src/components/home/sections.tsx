@@ -5,11 +5,11 @@ import {
   Camera,
   Crown,
   Flower2,
+  Search,
   Shirt,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
-  Star,
   UtensilsCrossed,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -35,22 +35,10 @@ const benefits: { title: string; description: string; icon: LucideIcon }[] = [
   { title: "Premium for vendors", description: "Vendors can upgrade to publish unlimited services and earn a Premium badge.", icon: Crown },
 ];
 
-const reviews = [
-  {
-    name: "Nusrat Jahan",
-    booked: "Booked a photographer",
-    quote: "I compared five photographers in one evening and sent a request the same night. The vendor replied the next morning, and the photos were beautiful.",
-  },
-  {
-    name: "Tahmid Rahman",
-    booked: "Booked a wedding venue",
-    quote: "Being able to filter by location and price saved us so much time. Tracking the request from my dashboard meant no more chasing phone calls.",
-  },
-  {
-    name: "Samira Chowdhury",
-    booked: "Booked makeup and styling",
-    quote: "Everything was in one place, from my makeup artist to my outfit. It felt organized, not stressful, which is rare for wedding planning.",
-  },
+const planningSteps = [
+  { title: "Explore services", description: "Search and compare approved wedding professionals by category, location, and price.", icon: Search },
+  { title: "Send a request", description: "Choose an available service and share your event date, location, and message.", icon: CalendarCheck },
+  { title: "Track your booking", description: "Follow your request status from your customer dashboard.", icon: SlidersHorizontal },
 ];
 
 function SectionHeading({ eyebrow, first, italic }: { eyebrow: string; first: string; italic: string }) {
@@ -126,25 +114,19 @@ export function WhyWedPlanSection() {
   );
 }
 
-export function ReviewsSection() {
+export function HowWedPlanWorksSection() {
   return (
     <section className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <Reveal><SectionHeading eyebrow="Customer reviews" first="Loved by" italic="happy couples" /></Reveal>
+        <Reveal><SectionHeading eyebrow="How WedPlan works" first="A simple path to" italic="your wedding team" /></Reveal>
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {reviews.map(({ name, booked, quote }, index) => (
-            <Reveal key={name} delay={index * 0.08}>
-              <Card className="h-full gap-5 rounded-2xl border border-gold/35 p-5 shadow-none sm:p-6">
-                <div role="img" aria-label="5 out of 5 stars" className="flex gap-1 text-gold-dark">
-                  {Array.from({ length: 5 }, (_, starIndex) => <Star key={starIndex} aria-hidden="true" className="size-4 fill-current" />)}
-                </div>
-                <blockquote className="flex-1 text-sm leading-6 text-muted-foreground">“{quote}”</blockquote>
-                <div className="flex items-center gap-3 border-t border-border pt-4">
-                  <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-wine font-serif text-sm text-white">{name.charAt(0)}</span>
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">{name}</p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">{booked}</p>
-                  </div>
+          {planningSteps.map(({ title, description, icon: Icon }, index) => (
+            <Reveal key={title} delay={index * 0.08}>
+              <Card className="h-full gap-4 rounded-2xl border border-gold/35 p-5 shadow-none sm:p-6">
+                <span className="flex size-11 items-center justify-center rounded-full bg-olive/10 text-olive"><Icon aria-hidden="true" className="size-5" /></span>
+                <div>
+                  <h3 className="font-serif text-lg text-foreground">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
                 </div>
               </Card>
             </Reveal>

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ChangeEvent, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState, type ChangeEvent, type FormEvent } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { Check, CircleDot, Heart, Store, Upload, UserRound, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,11 +13,20 @@ import { signIn, signUp } from "@/lib/auth-client";
 type AccountRole = "customer" | "vendor";
 
 export default function SignUpPage() {
+  return (
+    <Suspense fallback={<main className="min-h-svh bg-[#fbf1f0] p-6"><div className="mx-auto mt-16 h-[520px] max-w-[720px] animate-pulse rounded-3xl border border-gold/40 bg-white" /></main>}>
+      <SignUpContent />
+    </Suspense>
+  );
+}
+
+function SignUpContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<AccountRole>("customer");
+  const [role, setRole] = useState<AccountRole>(searchParams.get("role") === "vendor" ? "vendor" : "customer");
   const [profileImage, setProfileImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
