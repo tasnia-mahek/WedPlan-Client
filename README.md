@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Project Name and Description
 
-## Getting Started
+WedPlan is a wedding planning platform for discovering wedding services and requesting bookings from vendors.
 
-First, run the development server:
+## Important Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Browse, search, filter, and sort approved wedding services.
+- Customer booking requests and role-based dashboards for customers, vendors, and admins.
+- Vendor subscriptions with premium access activated after a verified Stripe webhook.
+- Premium costs 9.99 USD per month in Stripe test mode.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Technology Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Next.js, TypeScript, React, ShadCN-based UI, Motion, Better Auth, Sonner, and ImgBB-backed uploads through the server.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Installation Instructions
 
-## Learn More
+1. Install Node.js and npm.
+2. Run `npm install` in this repository.
+3. Copy `.env.example` to `.env.local`.
+4. Set `NEXT_PUBLIC_API_URL` to the deployed API URL or the local server URL.
 
-To learn more about Next.js, take a look at the following resources:
+## How to Run the Project Locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Start the server repository and make sure its health endpoint is available at `http://127.0.0.1:5000/api/health`.
+2. Set `NEXT_PUBLIC_API_URL` in `.env.local` to `http://127.0.0.1:5000`.
+3. Run `npm run dev`.
+4. Open `http://127.0.0.1:3000`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Live Website Link
 
-## Deploy on Vercel
+`https://REPLACE_WITH_LIVE_SITE_URL`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Client and Server Repository Links
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Client: `https://github.com/REPLACE_WITH_USERNAME/wedplan-client`
+- Server: `https://github.com/REPLACE_WITH_USERNAME/wedplan-server`
