@@ -29,9 +29,9 @@ Next.js, TypeScript, React, ShadCN-based UI, Motion, Better Auth, Sonner, and Im
 
 ## Live Website Link
 
-`https://REPLACE_WITH_LIVE_SITE_URL`
+https://wed-plan-client-navy.vercel.app
 
 ## Client and Server Repository Links
 
-- Client: CLIENT_URL_HERE
-- Server: SERVER_URL_HERE
+- Client: https://github.com/tasnia-mahek/WedPlan-Client
+- Server: https://github.com/tasnia-mahek/WedPlan-Server
