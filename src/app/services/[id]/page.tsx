@@ -10,20 +10,23 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNavbar } from "@/components/layout/site-navbar";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { apiRequest, ApiError } from "@/lib/api-client";
 import { getServerSession } from "@/lib/server-auth";
+import { getServerApiUrl } from "@/lib/server-api-url";
 import type { Service } from "@/lib/service-types";
 
 type PageProps = { params: Promise<{ id: string }> };
 
 async function getPublicService(id: string): Promise<Service | null> {
-  try {
-    const result = await apiRequest<{ service: Service }>(`/api/services/${encodeURIComponent(id)}`);
-    return result.service;
-  } catch (error) {
-    if (error instanceof ApiError && (error.status === 400 || error.status === 404)) return null;
-    throw error;
+  const response = await fetch(
+    `${getServerApiUrl()}/api/services/${encodeURIComponent(id)}`,
+    { cache: "no-store" },
+  );
+  if (response.status === 400 || response.status === 404) return null;
+  if (!response.ok) {
+    throw new Error(`Service request failed with status ${response.status}.`);
   }
+  const result = await response.json() as { service: Service };
+  return result.service;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
