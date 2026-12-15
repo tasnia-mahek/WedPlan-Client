@@ -6,7 +6,7 @@ import { ServicesFilterBar } from "@/components/services/services-filter-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNavbar } from "@/components/layout/site-navbar";
 import { SERVICE_CATEGORIES } from "@/lib/constants";
-import { apiRequest } from "@/lib/api-client";
+import { getServerApiUrl } from "@/lib/server-api-url";
 import type { Service } from "@/lib/service-types";
 
 export const metadata: Metadata = {
@@ -33,9 +33,17 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
   if (location) query.set("location", location);
   if (sort === "price-asc") query.set("sort", "asc");
   if (sort === "price-desc") query.set("sort", "desc");
-  const result = categorySlug && !categoryName
-    ? { services: [] as Service[] }
-    : await apiRequest<{ services: Service[] }>(`/api/services${query.size ? `?${query}` : ""}`);
+  let result: { services: Service[] } = { services: [] };
+  if (!categorySlug || categoryName) {
+    const response = await fetch(
+      `${getServerApiUrl()}/api/services${query.size ? `?${query}` : ""}`,
+      { cache: "no-store" },
+    );
+    if (!response.ok) {
+      throw new Error(`Services request failed with status ${response.status}.`);
+    }
+    result = await response.json() as { services: Service[] };
+  }
   const visibleServices = result.services;
 
   return (
